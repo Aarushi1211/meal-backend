@@ -48,3 +48,15 @@ def save_data(data: UserData):
     wb.save(FILE_NAME)
 
     return {"message": "Saved successfully"}
+
+
+@app.get("/view")
+def view_data():
+    wb = load_workbook(FILE_NAME)
+    ws = wb.active
+
+    data = []
+    for row in ws.iter_rows(min_row=2, values_only=True):
+        data.append(row)
+
+    return {"data": data}
